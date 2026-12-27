@@ -25,6 +25,7 @@ def test_existing_destination_is_preserved(tmp_path, dryrun, kind):
             if kind == "symlink":
                 referent.write_text("destination data")
             target.symlink_to(referent)
+            original_link_target = target.readlink()
     command = [sys.executable, str(PROGRAM), "--remove"]
     if dryrun:
         command.append("--dryrun")
@@ -40,7 +41,7 @@ def test_existing_destination_is_preserved(tmp_path, dryrun, kind):
             assert target.read_text() == "destination data"
         else:
             assert target.is_symlink()
-            assert target.readlink() == referent
+            assert target.readlink() == original_link_target
             if kind == "symlink":
                 assert referent.read_text() == "destination data"
 
