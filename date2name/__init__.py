@@ -281,7 +281,8 @@ def get_full_name(path, filename):
 def remove_timestamp_from_basename(basename, list_of_regular_expressions=None):
     """Identify timestamp by a given list of regular expressions. Then remove the timestamp from basename."""
     if not list_of_regular_expressions or not isinstance(list_of_regular_expressions, list):
-        list_of_regular_expressions = [REGEX_PATTERNS[_] for _ in REGEX_PATTERNS]
+        list_of_regular_expressions = [pattern for name, pattern in REGEX_PATTERNS.items()
+                                       if name != "NODATESTAMP"]
 
     for regular_expression in list_of_regular_expressions:
         if regular_expression.match(basename):
@@ -310,6 +311,11 @@ def handle_item(path, basename, formatstring):
         new_basename = generate_new_basename(formatstring, basename)
 
     logging.debug("new itemname for \"%s\" will be \"%s\"" % (basename, new_basename))
+
+    if basename != new_basename and os.path.lexists(new_basename):
+        logging.error('Cannot rename "%s": destination already exists: "%s"',
+                      get_full_name(path, basename), new_basename)
+        sys.exit(1)
 
     if options.dryrun:
         if basename == new_basename:
