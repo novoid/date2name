@@ -281,3 +281,11 @@ knowledge or taste.
 
 # --- END SHARED: how_to_thank_me --- see https://github.com/novoid/screencasts/
 
+
+** Existing destinations
+
+If a rename would replace an existing file, directory, or symbolic link,
+=date2name= leaves both entries unchanged and stops with exit status 1.
+Dry runs report the same conflict. Resolve the conflict before retrying;
+there is no overwrite option. This checks destinations before renaming and
+is not an atomic guarantee against concurrent changes by another process.
